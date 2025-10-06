@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mi Web Estática - Listo para subir</title>
+  <meta name="description" content="Plantilla simple y responsiva lista para subir a GitHub Pages, Netlify o cualquier hosting estático." />
+
+  <style>
+    :root{
+      --bg:#f7fbff; --card:#ffffff; --accent:#6c63ff; --muted:#6b7280;
+      --maxw:1100px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#f7fbff 0%, #ffffff 100%);color:#111}
+    header{background:transparent;padding:18px 16px}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#00c2ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .menu{display:flex;gap:12px}
+    .menu a{text-decoration:none;color:var(--muted);font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;padding:36px 0}
+    .hero-inner{display:flex;flex-direction:column;gap:12px}
+    h1{font-size:28px;margin:0}
+    p.lead{margin:0;color:var(--muted)}
+    .cta{margin-top:8px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-outline{border:2px solid var(--accent);color:var(--accent);background:transparent}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(15,15,20,0.06)}
+    .card h3{margin:0 0 6px 0}
+    footer{padding:30px 0;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:900px){
+      .cards{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .menu{display:none}
+      .hero{padding:20px 0}
+      .cards{grid-template-columns:1fr}
+      h1{font-size:22px}
+    }
+
+    /* small contact form */
+    form{display:grid;gap:8px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid #e6e9ef}
+    .muted-small{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo">M</div>
+          <div>
+            <div style="font-weight:800">Mi Web</div>
+            <div style="font-size:12px;color:var(--muted)">Estática • Lista para subir</div>
+          </div>
+        </div>
+        <div class="menu">
+          <a href="#features">Características</a>
+          <a href="#productos">Productos</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Plantilla estática responsiva — súbela y listo</h1>
+        <p class="lead">Página web simple optimizada para cargar rápido: HTML5, CSS moderno y un poco de JavaScript. Ideal para GitHub Pages, Netlify o cualquier hosting estático.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#productos">Ver productos</a>
+          <a class="btn btn-outline" href="#contacto">Contactar</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" style="margin-top:10px">
+      <h2>Características</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Responsiva</h3>
+          <p class="muted-small">Adaptable a móviles, tablets y escritorio usando CSS puro.</p>
+        </div>
+        <div class="card">
+          <h3>Rápida</h3>
+          <p class="muted-small">Sin dependencias externas: carga ligera y buena puntuación en Lighthouse.</p>
+        </div>
+        <div class="card">
+          <h3>Listo para desplegar</h3>
+          <p class="muted-small">Sube a GitHub Pages, Netlify o tu hosting preferido.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos" style="margin-top:28px">
+      <h2>Productos</h2>
+      <div class="cards">
+        <div class="card"><h3>Producto A</h3><p class="muted-small">Descripción corta del producto A.</p></div>
+        <div class="card"><h3>Producto B</h3><p class="muted-small">Descripción corta del producto B.</p></div>
+        <div class="card"><h3>Producto C</h3><p class="muted-small">Descripción corta del producto C.</p></div>
+      </div>
+    </section>
+
+    <section id="contacto" style="margin-top:28px;margin-bottom:40px">
+      <h2>Contacto</h2>
+      <form onsubmit="submitForm(event)">
+        <input type="text" id="name" placeholder="Tu nombre" required />
+        <input type="email" id="email" placeholder="Tu correo" required />
+        <textarea id="message" rows="4" placeholder="Mensaje"></textarea>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <button class="btn btn-primary" type="submit">Enviar</button>
+          <button class="btn btn-outline" type="button" onclick="resetForm()">Limpiar</button>
+        </div>
+        <div id="formResult" class="muted-small" style="margin-top:8px"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <strong>Mi Web</strong>
+          <div class="muted-small">Plantilla estática • Hecha con ❤️</div>
+        </div>
+        <div class="muted-small">© " + new Date().getFullYear() + "</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Pequeña lógica para la demo: captura el formulario y muestra un mensaje (no envía a servidor)
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const result = document.getElementById('formResult');
+      result.textContent = `Gracias ${name || 'amigo'}, recibimos tu mensaje. (email: ${email})`;
+    }
+    function resetForm(){
+      document.getElementById('name').value='';
+      document.getElementById('email').value='';
+      document.getElementById('message').value='';
+      document.getElementById('formResult').textContent='';
+    }
+    // Inserta el año real en el footer (al cargar)
+    document.addEventListener('DOMContentLoaded',()=>{
+      const f = document.querySelector('footer .container div div:nth-child(2)');
+      if(f) f.textContent = '© ' + new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
